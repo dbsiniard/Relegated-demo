@@ -1,0 +1,80 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export default function RealEstateChatbotDemo() {
+  const [step, setStep] = useState(0);
+  const [lead, setLead] = useState({ type: "", price: "", location: "", contact: "" });
+
+  const handleNext = (field, value) => {
+    setLead({ ...lead, [field]: value });
+    setStep(step + 1);
+  };
+
+  return (
+    <div className="max-w-md mx-auto mt-10">
+      <Card className="shadow-xl">
+        <CardContent className="space-y-4 p-6">
+          {step === 0 && (
+            <div>
+              <p>👋 Hi there! I’m Ava, your virtual real estate assistant. What are you looking for?</p>
+              <div className="space-y-2 mt-4">
+                <Button onClick={() => handleNext("type", "Single-family")}>Single-family</Button>
+                <Button onClick={() => handleNext("type", "Condo")}>Condo</Button>
+                <Button onClick={() => handleNext("type", "Townhome")}>Townhome</Button>
+              </div>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div>
+              <p>Great! What’s your price range?</p>
+              <div className="space-y-2 mt-4">
+                <Button onClick={() => handleNext("price", "Under $300K")}>Under $300K</Button>
+                <Button onClick={() => handleNext("price", "$300K–$500K")}>$300K–$500K</Button>
+                <Button onClick={() => handleNext("price", "$500K–$1M")}>$500K–$1M</Button>
+                <Button onClick={() => handleNext("price", "$1M+")}>$1M+</Button>
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div>
+              <p>Awesome. What city or neighborhood are you interested in?</p>
+              <Input
+                placeholder="e.g. Marietta, GA"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleNext("location", e.target.value);
+                }}
+              />
+            </div>
+          )}
+
+          {step === 3 && (
+            <div>
+              <p>Got it! Where can we send the best listings?</p>
+              <Input
+                placeholder="Email or phone number"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") handleNext("contact", e.target.value);
+                }}
+              />
+            </div>
+          )}
+
+          {step === 4 && (
+            <div>
+              <p>🎯 Thanks! We’ll send listings for {lead.type} homes in {lead.location} around {lead.price} to {lead.contact} shortly.</p>
+              <p className="mt-2">Would you like to schedule a tour or speak to an agent now?</p>
+              <div className="space-y-2 mt-4">
+                <Button>📅 Schedule Tour</Button>
+                <Button variant="secondary">👤 Talk to Agent</Button>
+              </div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
